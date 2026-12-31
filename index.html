@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<title>Tổng quan kênh</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23257de0'/%3E%3Cpath d='M4 11V8M8 11V5M12 11V7' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --plane: #f9f9f9; --card: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --edge: rgba(11,11,11,.10); --wash: rgba(11,11,11,.045); --accent: #2370cd; --good: #006c10; --down: #b42526;
+  --f1: #257de0; --yt: #f47230; --tt: #00b894; --ig: #f2a600; --f2: #ee7fac;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --plane: #0b0b0b; --card: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --edge: rgba(255,255,255,.10); --wash: rgba(255,255,255,.06); --accent: #519ced; --good: #53c556; --down: #ff8a8a;
+    --f1: #338ced; --yt: #e76624; --tt: #00a888; --ig: #d28e05; --f2: #e24d8b;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, p, dl, dd, dt, ul { margin: 0; }
+h1 { font-size: 18px; line-height: 1.3; font-weight: 650; }
+h2 { font-size: 17px; line-height: 1.35; font-weight: 650; text-wrap: balance; }
+h3 { font-size: 14px; line-height: 1.4; font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.sub { color: var(--ink2); font-size: 14px; max-width: 75ch; }
+
+.top { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--edge); }
+.top .wrap { display: flex; align-items: center; gap: 8px 16px; min-height: 60px; }
+.top p { color: var(--ink2); font-size: 14px; flex: 1; }
+.acts { display: flex; gap: 8px; }
+.acts button, .more { background: transparent; border: 1px solid var(--edge); border-radius: 8px; padding: 7px 12px; font-size: 14px; white-space: nowrap; }
+.acts button:hover, .more:hover { background: var(--wash); }
+.acts button:disabled { opacity: .55; cursor: default; }
+
+main { display: grid; gap: 20px; padding-top: 28px !important; padding-bottom: 64px !important; }
+main > * { min-width: 0; }
+body:not(.ready) main { visibility: hidden; }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 22px 24px; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.lead { display: grid; grid-template-columns: minmax(300px, 5fr) 7fr; gap: 20px 40px; align-items: end; padding: 4px 0 8px; }
+.hero h2 { font-size: 15px; font-weight: 500; color: var(--ink2); }
+.big { font-size: clamp(44px, 6vw, 68px); line-height: 1.08; font-weight: 650; letter-spacing: -.025em; margin: 4px 0 8px; }
+.under { color: var(--ink2); max-width: 46ch; }
+.under b { color: var(--good); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--edge); }
+.tiles > div { padding: 14px 16px 4px 0; }
+.tiles dt { color: var(--ink2); font-size: 14px; }
+.tiles dd { font-size: 25px; line-height: 1.25; font-weight: 620; letter-spacing: -.01em; }
+.tiles dd small { display: block; font-size: 13px; line-height: 1.4; font-weight: 400; letter-spacing: 0; color: var(--ink2); margin-top: 2px; }
+.tiles.small { grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); margin-bottom: 24px; }
+.tiles.small dd { font-size: 21px; }
+.up { color: var(--good); } .dn { color: var(--down); }
+
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 8px; padding: 2px; }
+.seg button { background: transparent; border: 0; border-radius: 6px; padding: 5px 12px; font-size: 14px; color: var(--ink2); }
+.seg button[aria-pressed=true] { background: var(--wash); color: var(--ink); font-weight: 600; }
+.legend, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend { margin: -4px 0 10px -8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 9px; font-size: 14px; }
+.chips .chip { border-color: var(--edge); }
+.chip:hover { background: var(--wash); }
+.chip[aria-pressed=false] { color: var(--ink2); }
+.legend .chip[aria-pressed=false] i { background: var(--axis) !important; }
+.chips .chip[aria-pressed=true] { background: var(--wash); border-color: var(--axis); font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 3px; flex: none; display: inline-block; }
+
+.plot { position: relative; }
+.plot svg { display: block; width: 100%; overflow: visible; }
+.plot text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.plot .g { stroke: var(--grid); stroke-width: 1; } .plot .b { stroke: var(--axis); stroke-width: 1; }
+.plot .hit { fill: transparent; } .plot .hit:hover, .plot .hit:focus { fill: var(--wash); outline: none; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--card); border: 1px solid var(--axis); border-radius: 8px; padding: 9px 12px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.14); min-width: 160px; }
+#tip p { color: var(--ink2); margin-bottom: 4px; }
+#tip div { display: flex; align-items: center; gap: 8px; } #tip div b { margin-left: auto; padding-left: 16px; font-variant-numeric: tabular-nums; }
+#tip i { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+
+.scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: right; padding: 10px 0 10px 18px; white-space: nowrap; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+th { font-weight: 500; color: var(--ink2); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+tr:last-child td { border-bottom: 0; }
+th button { background: none; border: 0; padding: 0; color: inherit; font-weight: inherit; }
+th button:hover, th[aria-sort] button { color: var(--ink); }
+th[aria-sort] button { font-weight: 600; }
+.nil { color: var(--ink2); opacity: .7; }
+#compare tbody tr { cursor: pointer; }
+#compare tbody tr:hover td, #compare tr[data-on] td { background: var(--wash); }
+#compare td:first-child button { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0 0 0 8px; text-align: left; }
+.who b { display: block; font-weight: 600; line-height: 1.3; } .who span { color: var(--ink2); font-size: 13px; }
+#compare td small { display: block; font-size: 12.5px; line-height: 1.3; color: var(--ink2); }
+
+.tabs { display: flex; gap: 4px; margin: -6px -8px 18px; overflow-x: auto; border-bottom: 1px solid var(--grid); padding: 0 8px; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 12px 11px; color: var(--ink2); white-space: nowrap; margin-bottom: -1px; }
+.tabs button[aria-pressed=true] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; }
+.halves h3 { margin-bottom: 10px; } .halves h3 span { font-weight: 400; color: var(--ink2); }
+.bars { display: grid; gap: 7px; font-size: 14px; }
+.bars div { display: grid; grid-template-columns: 118px 1fr 48px; gap: 10px; align-items: center; }
+.bars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars i { display: block; height: 12px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.bars b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; }
+input[type=search] { width: 270px; max-width: 100%; padding: 8px 12px; background: var(--plane); border: 1px solid var(--edge); border-radius: 8px; }
+#videos td:first-child { white-space: normal; min-width: 250px; max-width: 400px; line-height: 1.35; }
+#videos td:first-child small { display: flex; align-items: center; gap: 7px; color: var(--ink2); font-size: 13px; margin-top: 2px; }
+.more { display: block; margin: 16px auto 0; }
+.more[hidden] { display: none; }
+
+.day { display: grid; grid-template-columns: 118px 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--grid); }
+.day:first-child { border-top: 0; padding-top: 0; }
+.day ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.day li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; font-size: 14px; }
+.day time { font-variant-numeric: tabular-nums; color: var(--ink2); }
+.day li > span:last-child { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; color: var(--ink2); font-size: 13px; }
+.day li > span:last-child span { display: inline-flex; align-items: center; gap: 6px; }
+.notes summary { cursor: pointer; font-weight: 600; }
+.notes ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 7px; max-width: 80ch; color: var(--ink2); font-size: 14px; }
+
+@media (max-width: 900px) {
+  .lead { grid-template-columns: 1fr; }
+  .halves { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .top .wrap { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .top h1 { flex: 1; } .top p { order: 3; flex: 1 0 100%; font-size: 13px; }
+  .acts button { padding: 6px 10px; }
+  main { gap: 14px; padding-top: 18px !important; }
+  .card { padding: 18px 16px; } .scroll { margin: 0 -16px; padding: 0 16px; }
+  .tiles { grid-template-columns: 1fr 1fr; } .tiles.small { grid-template-columns: 1fr 1fr; }
+  .tiles dd { font-size: 22px; }
+  #videos td:first-child { min-width: 190px; }
+  .day { grid-template-columns: 1fr; }
+  .day li { grid-template-columns: 44px minmax(0, 1fr); } .day li > span:last-child { grid-column: 2; justify-content: flex-start; }
+  .bars div { grid-template-columns: 104px 1fr 44px; }
+}
+@media (forced-colors: active) { .dot, .bars i, #tip i, .plot rect { forced-color-adjust: none; } }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Tổng quan kênh</h1>
+    <p id="fresh" aria-live="polite">Đang tải số...</p>
+    <div class="acts">
+      <button id="again" type="button">Tải số mới</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="lead" aria-label="Số tổng">
+    <div class="hero">
+      <h2>Tổng view cả 5 kênh</h2>
+      <p class="big" id="hero"></p>
+      <p class="under" id="hero-sub"></p>
+    </div>
+    <dl class="tiles" id="tiles"></dl>
+  </section>
+
+  <section class="card" aria-labelledby="h-day">
+    <div class="head">
+      <div><h2 id="h-day">View mỗi ngày</h2><p class="sub" id="day-sub"></p></div>
+      <div class="seg" id="range" role="group" aria-label="Khoảng thời gian"></div>
+    </div>
+    <div class="legend" id="day-legend"></div>
+    <div class="plot" id="day"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-ch">
+    <div class="head"><div><h2 id="h-ch">So sánh các kênh</h2><p class="sub">Bấm vào một kênh để xem chi tiết bên dưới.</p></div></div>
+    <div class="scroll"><table id="compare"></table></div>
+  </section>
+
+  <section class="card" id="detail" aria-labelledby="h-detail">
+    <div class="tabs" id="tabs" role="group" aria-label="Chọn kênh"></div>
+    <div class="head"><div><h2 id="h-detail"></h2><p class="sub" id="d-sub"></p></div></div>
+    <dl class="tiles small" id="d-tiles"></dl>
+    <div class="halves" id="d-plots"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-v">
+    <div class="head">
+      <div><h2 id="h-v">Video</h2><p class="sub" id="v-sub"></p></div>
+      <div class="seg" id="v-mode" role="group" aria-label="Cách xem"></div>
+    </div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Tìm tên phim hoặc EP" aria-label="Tìm video">
+      <div class="chips" id="v-ch" role="group" aria-label="Lọc theo kênh"></div>
+    </div>
+    <div class="scroll"><table id="videos"></table></div>
+    <button class="more" id="more" type="button"></button>
+  </section>
+
+  <section class="card" aria-labelledby="h-a">
+    <div class="head"><div><h2 id="h-a">Lịch đăng sắp tới</h2><p class="sub" id="a-sub"></p></div></div>
+    <div id="ahead"></div>
+    <button class="more" id="ahead-more" type="button"></button>
+  </section>
+
+  <details class="card notes">
+    <summary>Số liệu này lấy từ đâu</summary>
+    <ul id="notes"></ul>
+  </details>
+</main>
+<div id="tip" role="status" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id), PAGE = "a9b7f1e5818f";
+  let N = null;
+  const S = { range: 14, off: new Set(), ch: "f1", vch: "all", mode: "video", q: "", sort: "views", dir: -1, rows: 25, days: 2 };
+  const NARROW = matchMedia("(max-width: 620px)");
+
+  // ---------------------------------------------------------------- words and numbers
+  const nf = new Intl.NumberFormat("vi-VN"), n1 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+  const nil = "–", has = v => v !== null && v !== undefined;
+  const full = v => has(v) ? nf.format(v) : nil;
+  const short = v => {
+    if (!has(v)) return nil;
+    const a = Math.abs(v);
+    return a >= 1e6 ? n1.format(v / 1e6) + " Tr" : a >= 1e4 ? n1.format(v / 1e3) + " N" : nf.format(v);
+  };
+  const pct = v => has(v) ? n1.format(v) + "%" : nil;
+  const secs = v => has(v) ? n1.format(v) + " giây" : nil;
+  const DAYS = ["CN", "Th 2", "Th 3", "Th 4", "Th 5", "Th 6", "Th 7"];
+  const dt = s => new Date(s.length > 10 ? s : s + "T00:00");
+  const dm = s => { const d = dt(s); return d.getDate() + "/" + (d.getMonth() + 1); };
+  const hm = s => s.slice(11, 16);
+  const region = (() => { try { return new Intl.DisplayNames(["vi"], { type: "region" }); } catch { return null; } })();
+  const place = k => k[0] === "@" ? (region ? region.of(k.slice(1)) : k.slice(1)) : k;
+  const by = id => N.channels.find(c => c.id === id);
+  const colour = id => `var(--${id})`;
+  const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+
+  // every name comes from a feed: elements are made with textContent, never by joining HTML
+  function el(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === "class") e.className = v;
+      else if (k === "style") e.style.cssText = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== false && has(v)) e.setAttribute(k, v === true ? "" : v);
+    }
+    e.append(...kids.flat().filter(has));
+    return e;
+  }
+  const SVG = "http://www.w3.org/2000/svg";
+  function sv(tag, props, text) {
+    const e = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(props)) e.setAttribute(k, v);
+    if (has(text)) e.textContent = text;
+    return e;
+  }
+  const dot = id => el("i", { class: "dot", style: `background:${colour(id)}` });
+  const put = (id, ...kids) => $(id).replaceChildren(...kids.flat().filter(has));
+  const label = c => c.id === "f1" || c.id === "f2" ? `${c.tag} (${c.name})` : c.tag;
+
+  // ---------------------------------------------------------------- the tooltip
+  const tip = $("tip");
+  function showTip(at, title, rows) {
+    tip.replaceChildren(el("p", {}, title), ...rows.map(r => el("div", {}, r.c ? el("i", { style: `background:${colour(r.c)}` }) : null, el("span", {}, r.k), el("b", {}, r.v))));
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, at.x + 14 + w > innerWidth ? at.x - w - 14 : at.x + 14)) + "px";
+    tip.style.top = Math.max(8, Math.min(innerHeight - h - 8, at.y - h / 2)) + "px";
+  }
+  const hideTip = () => { tip.hidden = true; };
+  function hover(node, title, rows) {
+    const box = () => { const r = node.getBoundingClientRect(); return { x: r.right - 10, y: r.top + 60 }; };
+    node.addEventListener("pointermove", e => showTip({ x: e.clientX, y: e.clientY }, title, rows()));
+    node.addEventListener("pointerleave", hideTip);
+    node.addEventListener("focus", () => showTip(box(), title, rows()));
+    node.addEventListener("blur", hideTip);
+  }
+
+  // ---------------------------------------------------------------- columns by day, stacked by channel
+  function step(max) {
+    const raw = max / 4, p = 10 ** Math.floor(Math.log10(raw || 1));
+    return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= raw) || 1;
+  }
+  function columns(box, ids, height) {
+    const W = Math.max(280, box.clientWidth || 600), L = 52, B = 26, T = 18, H = height, n = S.range;
+    const axis = N.axis.slice(-n), data = ids.map(id => ({ id, v: by(id).daily.slice(-n) }));
+    const totals = axis.map((_, i) => sum(data.map(d => d.v[i]))), top = Math.max(...totals, 1);
+    const s = step(top), max = Math.ceil(top / s) * s, y = v => T + (H - T - B) * (1 - v / max), band = (W - L) / n, bw = Math.min(24, band * .66);
+    const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "group", "aria-label": "Biểu đồ cột, view mỗi ngày" });
+    for (let v = 0; v <= max + 1e-6; v += s) {
+      g.append(sv("line", { class: v ? "g" : "b", x1: L, x2: W, y1: y(v), y2: y(v) }), sv("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v ? short(v) : "0"));
+    }
+    const every = Math.ceil(n / Math.floor((W - L) / 46)), best = totals.indexOf(Math.max(...totals));
+    axis.forEach((d, i) => {
+      const x = L + band * i + (band - bw) / 2, live = data.filter(k => k.v[i] > 0);
+      let base = 0;
+      live.forEach((k, j) => {
+        const last = j === live.length - 1, y0 = y(base), y1 = y(base + k.v[i]), h = Math.max(.75, y0 - y1 - (j ? 2 : 0)), r = last ? Math.min(4, h, bw / 2) : 0, b = y1 + h;
+        g.append(sv("path", { fill: colour(k.id), d: `M${x},${b}V${y1 + r}q0,${-r} ${r},${-r}H${x + bw - r}q${r},0 ${r},${r}V${b}Z` }));
+        base += k.v[i];
+      });
+      if ((n - 1 - i) % every === 0) g.append(sv("text", { x: L + band * (i + .5), y: H - 7, "text-anchor": "middle" }, dm(d)));
+      if (i === best && totals[i]) g.append(sv("text", { x: L + band * (i + .5), y: y(totals[i]) - 6, "text-anchor": "middle", style: "fill:var(--ink);font-weight:600" }, short(totals[i])));
+      const hit = sv("rect", { class: "hit", x: L + band * i, y: T, width: band, height: H - T - B, tabindex: 0, role: "img", "aria-label": `${dm(d)}: ${full(totals[i])} view` });
+      hover(hit, DAYS[dt(d).getDay()] + ", " + dm(d), () => [
+        ...data.map(k => ({ c: k.id, k: by(k.id).tag, v: has(k.v[i]) ? full(k.v[i]) : "chưa có số" })).reverse(),
+        ...(data.length > 1 ? [{ k: "Tổng", v: full(totals[i]) }] : [])]);
+      g.append(hit);
+    });
+    box.replaceChildren(g);
+  }
+
+  // a line of followers: one point a day, only the days that were read
+  function line(box, series, id) {
+    const W = Math.max(260, box.clientWidth || 480), L = 52, R = 52, T = 18, B = 26, H = 190;
+    const t = series.map(p => dt(p[0]).getTime()), v = series.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v);
+    const s = step((hi - lo) || hi * .1 || 1), a = Math.max(0, Math.floor(lo / s) * s), z = Math.max(a + s, Math.ceil(hi / s) * s);
+    const x = k => L + (W - L - R) * (t[k] - t[0]) / (t[t.length - 1] - t[0]), y = q => T + (H - T - B) * (1 - (q - a) / (z - a));
+    const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "group", "aria-label": "Người theo dõi theo ngày" });
+    for (let q = a; q <= z + 1e-6; q += s) g.append(sv("line", { class: q === a ? "b" : "g", x1: L, x2: W - R + 8, y1: y(q), y2: y(q) }), sv("text", { x: L - 8, y: y(q) + 4, "text-anchor": "end" }, short(q)));
+    g.append(sv("polyline", { points: series.map((_, k) => `${x(k)},${y(v[k])}`).join(" "), fill: "none", stroke: colour(id), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const every = Math.ceil(series.length / Math.floor((W - L - R) / 44));
+    series.forEach((p, k) => {
+      const end = k === series.length - 1;
+      if (end || series.length <= 14) g.append(sv("circle", { cx: x(k), cy: y(v[k]), r: 4, fill: colour(id), stroke: "var(--card)", "stroke-width": 2 }));
+      if ((series.length - 1 - k) % every === 0) g.append(sv("text", { x: x(k), y: H - 7, "text-anchor": "middle" }, dm(p[0])));
+      if (end) g.append(sv("text", { x: x(k) + 9, y: y(v[k]) + 4, style: "fill:var(--ink);font-weight:600" }, short(v[k])));
+      const hit = sv("rect", { class: "hit", x: x(k) - 14, y: T, width: 28, height: H - T - B, tabindex: 0, role: "img", "aria-label": `${dm(p[0])}: ${full(v[k])}` });
+      hover(hit, dm(p[0]), () => [{ c: id, k: "Người theo dõi", v: full(v[k]) }]);
+      g.append(hit);
+    });
+    box.replaceChildren(g);
+  }
+  function bars(rows, id, name) {
+    const max = Math.max(...rows.map(r => r[1]));
+    return el("div", { class: "bars" }, rows.map(([k, v]) => el("div", {}, el("span", { title: name(k) }, name(k)), el("i", { style: `width:${v / max * 100}%;background:${k === "Khác" ? "var(--axis)" : colour(id)}` }), el("b", {}, pct(v)))));
+  }
+
+  // ---------------------------------------------------------------- the parts of the page
+  const last = c => { for (let i = c.daily.length - 1; i >= 0; i--) if (has(c.daily[i])) return c.daily[i]; return null; };
+  const week = (c, back) => { const a = c.daily.slice(c.daily.length - 7 - back, c.daily.length - back); return a.some(v => !has(v)) ? null : sum(a); };
+  function change(now, was) {
+    if (!has(now) || !was) return null;
+    const p = (now / was - 1) * 100;
+    return el("span", { class: p >= 0 ? "up" : "dn" }, `${p >= 0 ? "▲" : "▼"} ${n1.format(Math.abs(p))}%`);
+  }
+  const tile = (name, value, ...under) => el("div", {}, el("dt", {}, name), el("dd", {}, value, under.length ? el("small", {}, ...under) : null));
+  const seg = (id, items, on, pick) => put(id, items.map(([k, t]) => el("button", { type: "button", "aria-pressed": String(k === on), onclick: () => pick(k) }, t)));
+
+  function head() {
+    const C = N.channels, whole = C.filter(c => has(week(c, 7))), w = sum(C.map(c => week(c, 0))), same = [sum(whole.map(c => week(c, 0))), sum(whole.map(c => week(c, 7)))];
+    const day = sum(C.map(last)), missing = C.filter(c => !has(last(c))).map(c => c.tag);
+    put("fresh", `Số đẩy lên lúc ${hm(N.built)}, ngày ${dm(N.built)}`);
+    put("hero", nf.format(sum(C.map(c => c.views))));
+    put("hero-sub", el("b", {}, "+" + short(day)), " trong ngày gần nhất đã đọc" + (missing.length ? `, chưa gồm ${missing.join(", ")}` : "") + ".");
+    put("tiles",
+      tile("Người theo dõi", short(sum(C.map(c => c.followers))), "cả 5 kênh"),
+      tile("View 7 ngày", short(w), change(...same), whole.length < C.length ? ` ở ${whole.map(c => c.tag).join(", ")}` : " so với 7 ngày trước", missing.length ? `. Chưa gồm ${missing.join(", ")}` : ""),
+      tile("Video 7 ngày", full(sum(C.map(c => c.posts7))), `trong ${full(sum(C.map(c => c.posts)))} video`),
+      tile("Giờ xem", short(sum(C.map(c => c.sum.watch_h))), "cộng dồn, ước tính"));
+  }
+  function days() {
+    seg("range", [[7, "7 ngày"], [14, "14 ngày"], [30, "30 ngày"]], S.range, k => { S.range = k; days(); detailPlots(); });
+    put("day-legend", N.channels.map(c => el("button", { type: "button", class: "chip", "aria-pressed": String(!S.off.has(c.id)), title: "Bấm để ẩn hoặc hiện",
+      onclick: () => { S.off.has(c.id) ? S.off.delete(c.id) : S.off.add(c.id); if (S.off.size === N.channels.length) S.off.clear(); days(); } }, dot(c.id), label(c))));
+    const none = N.channels.filter(c => c.daily.every(v => !has(v))).map(c => c.tag);
+    put("day-sub", "Tính theo ngày đọc số, ngày cuối thường chưa đủ 24 giờ." + (none.length ? ` ${none.join(", ")} mới bắt đầu đếm nên chưa có cột.` : ""));
+    columns($("day"), N.channels.map(c => c.id).filter(id => !S.off.has(id)), NARROW.matches ? 230 : 300);
+  }
+  function part(c, k, f = short) {                      // a sum that does not cover every video says how many it covers
+    const v = c.sum[k];
+    if (!has(v)) return el("span", { class: "nil" }, nil);
+    return c.have[k] < c.posts ? [f(v), el("small", {}, `${c.have[k]}/${c.posts} video`)] : f(v);
+  }
+  function compare() {
+    const heads = ["Kênh", "Người theo dõi", "Tổng view", "View 7 ngày", "Video", "View mỗi video", "Xem trung bình", "Lượt thích", "Bình luận", "Chia sẻ"];
+    put("compare", el("thead", {}, el("tr", {}, heads.map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, N.channels.map(c => {
+      const pick = () => { S.ch = c.id; compare(); detail(); };
+      return el("tr", { "data-on": S.ch === c.id, onclick: pick },
+        el("td", {}, el("button", { type: "button", "aria-pressed": String(S.ch === c.id) }, dot(c.id), el("span", { class: "who" }, el("b", {}, c.tag), el("span", {}, c.name)))),
+        el("td", {}, (c.followers_rounded ? "≈ " : "") + short(c.followers)), el("td", {}, short(c.views)),
+        el("td", {}, short(week(c, 0)), has(week(c, 7)) ? el("small", {}, change(week(c, 0), week(c, 7))) : null),
+        el("td", {}, full(c.posts), el("small", {}, `${c.posts7} trong 7 ngày`)), el("td", {}, short(c.posts ? Math.round(c.views_posts / c.posts) : null)),
+        el("td", {}, secs(c.avg.avg_s)), el("td", {}, part(c, "likes")), el("td", {}, part(c, "comments")), el("td", {}, part(c, "shares")));
+    })));
+  }
+  function detail() {
+    const c = by(S.ch), per = k => has(c.sum[k]) ? n1.format(c.sum[k] / sum(N.posts.filter(p => p.c === c.id && has(p[k])).map(p => p.views)) * 1000) : null;
+    put("tabs", N.channels.map(x => el("button", { type: "button", "aria-pressed": String(x.id === S.ch), onclick: () => { S.ch = x.id; compare(); detail(); } }, dot(x.id), x.tag)));
+    put("h-detail", el("a", { href: c.url, target: "_blank", rel: "noopener noreferrer" }, `${c.name} trên ${c.platform}`));
+    const r = c.read || "";
+    put("d-sub", r ? `Số từng video đọc ${r.length > 10 ? "lúc " + hm(r) + " " : ""}ngày ${dm(r)}.` : "");
+    const t = [tile("Người theo dõi", (c.followers_rounded ? "≈ " : "") + full(c.followers), `đọc ngày ${dm(c.followers_day || N.built)}`), tile("Tổng view", full(c.views)),
+      tile("Video đã đăng", full(c.posts), `${c.posts7} trong 7 ngày`)];
+    const add = (k, name) => has(c.sum[k]) && t.push(tile(name, short(c.sum[k]), per(k) ? `${per(k)} trên 1.000 view` : "", c.have[k] < c.posts ? `, ${c.have[k]}/${c.posts} video` : ""));
+    add("likes", "Lượt thích"); add("comments", "Bình luận"); add("shares", "Chia sẻ"); add("saves", "Lượt lưu"); add("follows", "Theo dõi từ video");
+    if (has(c.page_likes)) t.push(tile("Thích trên trang", short(c.page_likes), "cả trang cá nhân"));
+    if (has(c.sum.reach)) t.push(tile("Người xem", short(c.sum.reach), "cộng từng video"));
+    if (has(c.avg.avg_s)) t.push(tile("Xem trung bình", secs(c.avg.avg_s)));
+    if (has(c.avg.pct)) t.push(tile("Xem được", pct(c.avg.pct), "độ dài video, trung bình"));
+    if (has(c.avg.stay)) t.push(tile("Ở lại xem", pct(c.avg.stay), "không lướt qua"));
+    if (has(c.avg.done_pct)) t.push(tile("Xem hết video", pct(c.avg.done_pct)));
+    if (has(c.sum.watch_h)) t.push(tile("Giờ xem", short(c.sum.watch_h), "cộng dồn"));
+    put("d-tiles", t);
+    detailPlots();
+  }
+  function detailPlots() {
+    const c = by(S.ch), cells = [], later = [], some = (title, note, body) => cells.push(el("div", {}, el("h3", {}, title, note ? el("span", {}, " " + note) : null), body));
+    if (c.daily.some(has)) { const b = el("div", { class: "plot" }); some("View mỗi ngày", `(${S.range} ngày)`, b); later.push(() => columns(b, [c.id], 190)); }
+    if (c.follow_series.length > 1) { const b = el("div", { class: "plot" }); some("Người theo dõi", "", b); later.push(() => line(b, c.follow_series, c.id)); }
+    if (c.geo.length) some("Quốc gia của người xem", `(${c.geo_n}/${c.posts} video)`, bars(c.geo, c.id, place));
+    if (c.age.length) some("Tuổi của người xem", "", bars([...c.age].sort((a, b) => a[0] < b[0] ? -1 : 1), c.id, k => k));
+    if (c.src.length) some("Người xem đến từ đâu", "", bars(c.src, c.id, k => k));
+    put("d-plots", cells.length ? cells : el("p", { class: "sub" }, "Kênh này chưa có đủ số theo ngày để vẽ biểu đồ."));
+    later.forEach(f => f());
+  }
+
+  // ---------------------------------------------------------------- the videos
+  const COLS = [["views", "View", full], ["d1", "Ngày gần nhất", v => has(v) ? "+" + full(v) : nil], ["likes", "Thích", full], ["comments", "Bình luận", full], ["shares", "Chia sẻ", full],
+    ["saves", "Lưu", full], ["follows", "Theo dõi", full], ["avg_s", "Xem TB (giây)", v => has(v) ? n1.format(v) : nil], ["pct", "Xem được", pct], ["stay", "Ở lại", pct], ["done_pct", "Xem hết", pct]];
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  function videos() {
+    seg("v-mode", [["video", "Từng video"], ["film", "Cùng phim, các kênh"]], S.mode, k => { S.mode = k; S.sort = "views"; S.dir = -1; S.rows = 25; videos(); });
+    put("v-ch", S.mode === "film" ? [] : [["all", "Tất cả"], ...N.channels.map(c => [c.id, c.tag])].map(([k, t]) =>
+      el("button", { type: "button", class: "chip", "aria-pressed": String(S.vch === k), onclick: () => { S.vch = k; S.rows = 25; videos(); } }, k === "all" ? null : dot(k), t)));
+    const q = plain(S.q.trim()), hit = p => !q || plain(p.t + " " + p.ep).includes(q);
+    let rows, cols, first;
+    if (S.mode === "film") {
+      const m = new Map();
+      for (const p of N.posts) if (p.ep) {
+        const f = m.get(p.ep) || m.set(p.ep, { ep: p.ep, t: p.t, at: p.at, views: 0, on: 0 }).get(p.ep);
+        f[p.c] = (f[p.c] || 0) + (p.views || 0); f.views += p.views || 0; f.on++; if (p.at < f.at) f.at = p.at;
+      }
+      rows = [...m.values()].filter(hit);
+      cols = [["views", "Tổng view", full], ...N.channels.map(c => [c.id, c.tag, full])];
+      first = f => el("td", {}, f.t, el("small", {}, `${f.ep}, đăng từ ${dm(f.at)}`));
+    } else {
+      rows = N.posts.filter(p => (S.vch === "all" || p.c === S.vch) && hit(p));
+      cols = COLS.filter(([k]) => rows.some(p => has(p[k])));
+      first = p => el("td", {}, el("a", { href: /^https:\/\//.test(p.u || "") ? p.u : null, target: "_blank", rel: "noopener noreferrer" }, p.t || "Chưa rõ tên"),
+        el("small", {}, dot(p.c), `${by(p.c).tag}, ${dm(p.at)}${p.ep ? ", " + p.ep : ""}`));
+    }
+    const k = S.sort, value = p => k === "at" ? p.at : p[k];
+    rows.sort((a, b) => !has(value(a)) ? (has(value(b)) ? 1 : 0) : !has(value(b)) ? -1 : (value(a) < value(b) ? -1 : value(a) > value(b) ? 1 : 0) * S.dir);
+    const th = (key, name) => el("th", { scope: "col", "aria-sort": S.sort === key ? (S.dir < 0 ? "descending" : "ascending") : null },
+      el("button", { type: "button", onclick: () => { S.sort === key ? S.dir *= -1 : (S.sort = key, S.dir = -1); videos(); } }, name + (S.sort === key ? (S.dir < 0 ? " ↓" : " ↑") : "")));
+    put("videos", el("thead", {}, el("tr", {}, th("at", S.mode === "film" ? "Phim, mới đăng" : "Video, mới đăng"), cols.map(([key, name]) => th(key, name)))),
+      el("tbody", {}, rows.slice(0, S.rows).map(p => el("tr", {}, first(p), cols.map(([key, , f]) => el("td", { class: has(p[key]) ? "" : "nil" }, f(p[key])))))));
+    put("v-sub", `${full(rows.length)} ${S.mode === "film" ? "phim" : "video"}. Bấm tên cột để xếp lại.` + (S.mode === "film" ? " Ô trống là phim chưa đăng ở kênh đó hoặc chưa đọc được số." : ""));
+    $("more").hidden = rows.length <= S.rows;
+    $("more").textContent = `Xem thêm ${Math.min(25, rows.length - S.rows)}`;
+  }
+
+  function ahead() {
+    const now = Date.now(), A = N.ahead.filter(a => dt(a.at).getTime() > now), groups = new Map();
+    for (const a of A) {
+      const d = a.at.slice(0, 10), g = groups.get(d) || groups.set(d, new Map()).get(d), k = a.at + a.ep;
+      (g.get(k) || g.set(k, { ...a, on: [] }).get(k)).on.push(a);
+    }
+    put("a-sub", A.length ? "Giờ Việt Nam. Phim đang làm hoặc mới giữ chỗ có ghi chú riêng." : "Chưa có video nào được xếp lịch.");
+    put("ahead", [...groups].slice(0, S.days).map(([d, g]) => el("div", { class: "day" }, el("h3", {}, `${DAYS[dt(d).getDay()]}, ${dm(d)}`),
+      el("ol", {}, [...g.values()].map(a => el("li", {}, el("time", { datetime: a.at }, hm(a.at)), el("span", {}, a.t),
+        el("span", {}, a.on.map(x => el("span", {}, dot(x.c), by(x.c).tag + (x.ok ? "" : x.c === "tt" ? " (giữ chỗ)" : " (chưa lên lịch)"))))))))));
+    $("ahead-more").hidden = groups.size <= S.days;
+    $("ahead-more").textContent = `Xem cả ${groups.size} ngày`;
+  }
+  function notes() {
+    const yt = by("yt"), ig = by("ig");
+    put("notes", [
+      "Người theo dõi của cả 5 kênh và tổng view YouTube: đọc từ trang công khai, 30 phút một lần khi máy tính bật.",
+      "View từng video YouTube, F1 và F2: đọc từ YouTube Studio và trang quản lý Facebook, giờ đọc ghi ở phần từng kênh. Lượt thích, chia sẻ, quốc gia và tuổi chỉ đọc một lần mỗi sáng.",
+      "View từng video TikTok lấy qua Zernio, nơi này chậm hơn TikTok khoảng vài giờ, nên video vừa đăng chưa hiện ngay. Instagram lấy qua Buffer, 6 giờ một lần, bài cũ có khi một ngày mới đổi số.",
+      "Người theo dõi YouTube và Instagram là số làm tròn, vì trang công khai chỉ cho số làm tròn.",
+      "Ngày nào không đọc được số thì phần tăng được chia đều cho các ngày nằm giữa hai lần đọc.",
+      yt && yt.have.likes < yt.posts ? `YouTube chỉ có lượt thích và chia sẻ của ${yt.have.likes}/${yt.posts} video, vì bảng của Studio chỉ liệt kê 50 dòng.` : null,
+      ig && ig.daily.every(v => !has(v)) ? "Instagram được đọc lần đầu ngày 31/12/2026, nên view mỗi ngày bắt đầu có từ hôm sau." : null,
+      "Instagram chỉ tính Reel của dự án, bỏ các bài OddGlobe cũ. Trang Facebook Built Before Dark đang tạm dừng nên không tính.",
+      "Phần trăm quốc gia, tuổi và nguồn xem là trung bình của các video có số, video nhiều view tính nặng hơn.",
+    ].filter(Boolean).map(t => el("li", {}, t)));
+  }
+
+  function all() { document.body.classList.add("ready"); head(); days(); compare(); detail(); videos(); ahead(); notes(); }
+  $("q").addEventListener("input", e => { S.q = e.target.value; S.rows = 25; if (N) videos(); });
+  $("more").addEventListener("click", () => { S.rows += 25; videos(); });
+  $("ahead-more").addEventListener("click", () => { S.days = 99; ahead(); });
+  // the numbers alone are fetched again; a new version of the page is loaded whole
+  async function fetched() {
+    const r = await fetch("numbers.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+    if (!r.ok) throw new Error("numbers.json " + r.status);
+    const d = await r.json();
+    if (d.page_id !== PAGE && N) location.reload();
+    return N && d.numbers.built === N.built ? null : d.numbers;
+  }
+  async function refresh(asked) {
+    const b = $("again");
+    if (asked) { b.disabled = true; b.textContent = "Đang tải..."; }
+    let said = "Đã là số mới nhất";
+    try { const n = await fetched(); if (n) { N = n; all(); said = "Đã có số mới"; } } catch { said = "Chưa tải được"; }
+    if (asked) { b.textContent = said; setTimeout(() => { b.disabled = false; b.textContent = "Tải số mới"; }, 2500); }
+  }
+  $("again").addEventListener("click", () => refresh(true));
+  setInterval(() => { if (!document.hidden) refresh(false); }, 5 * 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(false); });
+  let w = innerWidth, wait;
+  addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(() => { if (N && innerWidth !== w) { w = innerWidth; days(); detailPlots(); } }, 150); });
+  addEventListener("scroll", hideTip, { passive: true });
+  try { sessionStorage.removeItem("overview-key"); localStorage.removeItem("overview-key"); } catch {}      // left from the locked page
+  fetched().then(n => { N = n; all(); }, () => { $("fresh").textContent = "Chưa tải được số. Kiểm tra mạng rồi mở lại trang."; });
+})();
+
+</script>
+</body>
+</html>
